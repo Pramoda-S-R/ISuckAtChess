@@ -91,6 +91,8 @@ export const ChessGame: React.FC = () => {
   useEffect(() => {
     if (socket) return;
     const ws = new WebSocket(`${wsUri}/chess/ws`);
+    // const protocol = window.location.protocol === 'https:' ? 'wss' : 'ws';
+    // const ws = new WebSocket(`${protocol}://${window.location.host}/chess/ws`);
 
     ws.onopen = () => {
       console.log("✅ Connected to WebSocket");
